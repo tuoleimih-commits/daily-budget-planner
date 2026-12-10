@@ -15,5 +15,14 @@
     const unallocated = remaining > 0 ? remaining % daysLeft : 0;
     return { totalBudget, spent, daysLeft, remaining, overBudget, dailyLimit, unallocated };
   }
-  root.DailyBudget = Object.freeze({ calculateBudget });
+  function formatTWD(value) {
+    if (!Number.isFinite(value)) {
+      throw new TypeError('金額必須是有限數字。');
+    }
+    const rounded = Math.round(Math.abs(value));
+    const sign = value < 0 ? '-' : '';
+    return sign + 'NT$' + new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 0 }).format(rounded);
+  }
+
+  root.DailyBudget = Object.freeze({ calculateBudget, formatTWD });
 })(globalThis);
