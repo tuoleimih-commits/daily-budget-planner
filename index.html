@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="快速估算剩餘預算與每日可用金額。">
+  <title>每日預算規劃器</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; color: #26344a; background: #f3f5fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 520px); padding: clamp(24px, 6vw, 40px); background: #fff; border: 1px solid #e0e5f1; border-radius: 22px; box-shadow: 0 18px 60px #26334a12; }
+    h1 { margin: 0 0 8px; font-size: 1.8rem; } .intro { color: #66738a; margin: 0 0 28px; }
+    label { display: block; font-weight: 650; margin: 18px 0 7px; }
+    input { width: 100%; padding: 13px 14px; border: 1px solid #ccd4e5; border-radius: 11px; font: inherit; font-size: 1.05rem; }
+    input:focus { outline: 3px solid #bac8ff; border-color: #465ec4; }
+    button { margin-top: 24px; width: 100%; padding: 14px; border: 0; border-radius: 11px; background: #4358b8; color: white; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+    button:hover { background: #33469b; } #result { margin-top: 24px; padding: 18px; border-radius: 13px; background: #f3f5fc; min-height: 78px; }
+    #result h2 { margin: 0 0 9px; font-size: 1.05rem; } #result p { margin: 7px 0; } .big { font-weight: 800; font-size: 1.55rem; } .note { color: #66738a; font-size: .9rem; } .alert { color: #a02020; }
+    footer { color: #77839a; text-align: center; font-size: .85rem; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>每日預算規劃器</h1>
+    <p class="intro">看看還剩多少預算，接下來每天大約可以花多少。</p>
+    <form id="budget-form">
+      <label for="budget">原訂總預算（新台幣）</label>
+      <input id="budget" type="number" min="0" step="1" value="30000" required>
+      <label for="spent">目前已花費（新台幣）</label>
+      <input id="spent" type="number" min="0" step="1" value="8500" required>
+      <label for="days">還要規劃幾天？</label>
+      <input id="days" type="number" min="1" step="1" value="20" required>
+      <button type="submit">計算每日預算</button>
+    </form>
+    <section id="result" aria-live="polite"><p>送出上方資料即可查看每日預算。</p></section>
+    <footer>不會儲存或上傳你的金額，重整頁面後輸入即清空。</footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
